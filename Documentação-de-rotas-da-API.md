@@ -1,8 +1,16 @@
-## Sumário
+# Documentação de rotas da API
 
+Documento de especificação das rotas da API. Esse documento serve para que pessoas que queiram utilizar a API possam fazê-lo sem dificuldade, entendendo facilmente os parâmetros existentes de cada requisição, a descrição de cada rota e o tipo de dado que esta retorna.
+
+## Índice
+
+* #### [Extração de turmas ofertadas](#extração-de-turmas-ofertadas)
+* #### [Recuperação de turmas ofertadas](#recuperação-de-turmas-ofertadas)
+* #### [Exclusão de turmas ofertadas](#exclusão-de-turmas-ofertadas)
 
 ## Rotas
 
+---
 ### Extração de turmas ofertadas
 
 #### Descrição
@@ -26,23 +34,95 @@ status: 201 Created
 {
   "name": "(string) Nome do curso cujo o arquivo está se referindo",
   "semester": "(string) Período ao qual arquivo se refere",
-  "subjects": [{ /* Lista de disciplinas disponíveis no período. */
-
+  "subjects": [{ 
     "id": "(string) Identificador da disciplina",
     "name": "(string) Nome da disciplina",
     "class_num": "(string) Número da turma cujo informações estão sendo expostas.",
     "credits": "(integer) Quantidade de créditos da cadeira",
     "workload": "(interger) Carga horária da disciplina",
-    "schedule": [{ // Horários de aula daquela disciplina, como dia da semana, horários e inicio e fim das aulas.
-      "day": "(string) Dia da semana em formato de número",
+    "schedule": [{
+      "day": "(string) Dia da semana da aula em formato de número",
       "init_time": "(string) Horário de inicio da aula",
       "end_time": "(String) Horário de termino da aula" 
     }]
   }]
+}
 ```
 
+---
+### Recuperação de turmas ofertadas
 
+#### Descrição
 
+Rota que recupera os dados de turmas ofertadas já armazenados a partir do nome do curso e do semestre que se quer recuperar.
+
+#### URI
+
+```
+GET /classes-offered?name=<nome-do-curso>&semestre=<semestre>&required_field=<field1>,<field2>
+```
+
+#### Parâmetros da requisição:
+
+- **name**: (Obrigatório) Nome do curso que vai ser recuperado;
+- **semester**: (Opcinal) Período específico que se quer recuperar. Caso este não seja passado será retornado as turmas ofertadas mais recenters;
+- **required_fields**: (Opcional) Campos que serão retornados. Caso não seja passado, todos os campos existentes serão retornados;
+
+#### Resposta
+
+```
+status: 201 Created
+```
+```json
+{
+  "_id": "(string) Id do dado no banco de dados",
+  "name": "(string) Nome do curso cujo o arquivo está se referindo",
+  "semester": "(string) Período ao qual arquivo se refere",
+  "subjects": [{ 
+    "id": "(string) Identificador da disciplina",
+    "name": "(string) Nome da disciplina",
+    "class_num": "(string) Número da turma cujo informações estão sendo expostas.",
+    "credits": "(integer) Quantidade de créditos da cadeira",
+    "workload": "(interger) Carga horária da disciplina",
+    "schedule": [{
+      "day": "(string) Dia da semana da aula em formato de número",
+      "init_time": "(string) Horário de inicio da aula",
+      "end_time": "(String) Horário de termino da aula" 
+    }]
+  }]
+}
+```
+
+---
+### Exclusão de turmas ofertadas
+
+#### Descrição
+
+Rota que deleta os dados de turmas ofertadas já armazenados a partir do nome do curso e do semestre que se quer recuperar.
+
+#### URI
+
+```
+DELETE /classes-offered?name=<nome-do-curso>&semestre=<semestre>
+```
+
+#### Parâmetros da requisição:
+
+- **name**: (Obrigatório) Nome do curso que vai ser recuperado;
+- **semester**: (Obrigatório) Período específico que se quer excluir. Caso este não seja passado será retornado as turmas ofertadas mais recenters;;
+
+#### Resposta
+
+```
+status: 204 Deleted successfully
+```
+```json
+{
+  "acknowledged": true,
+  "deletedCount": 1
+}
+```
+---
 
 
 
