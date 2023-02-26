@@ -2,18 +2,6 @@
 
 Documento de especificação das rotas da API. Esse documento serve para que pessoas que queiram utilizar a API possam fazê-lo sem dificuldade, entendendo facilmente os parâmetros existentes de cada requisição, a descrição de cada rota e o tipo de dado que esta retorna.
 
-## Índice
-
-### Turmas ofertadas
-
-* #### [Extração](#extração-de-turmas-ofertadas)
-* #### [Recuperação](#recuperação-de-turmas-ofertadas)
-* #### [Exclusão](#exclusão-de-turmas-ofertadas)
-
-### Histórico
-
-* #### [Extração](#extração-de-histórico)
-
 ## Rotas
 
 ---
@@ -128,38 +116,5 @@ status: 204 Deleted successfully
   "deletedCount": 1
 }
 ```
----
-### Exclusão de turmas ofertadas
-
-#### Descrição
-
-Rota que deleta os dados de turmas ofertadas já armazenados a partir do nome do curso e do semestre que se quer recuperar.
-
-#### URI
-
-```
-DELETE /classes-offered?name=<nome-do-curso>&semestre=<semestre>
-```
-
-#### Parâmetros da requisição:
-
-- **name**: (Obrigatório) Nome do curso que vai ser recuperado;
-- **semester**: (Obrigatório) Período específico que se quer excluir. Caso este não seja passado será retornado as turmas ofertadas mais recenters;;
-
-#### Resposta
-
-```
-status: 204 Deleted successfully
-```
-```json
-{
-  "acknowledged": true,
-  "deletedCount": 1
-}
-```
----
-
-
-
 
 
